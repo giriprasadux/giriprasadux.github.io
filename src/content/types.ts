@@ -23,6 +23,21 @@ export type Block =
   | { type: "points"; items: { term: string; detail: string }[] }
   | { type: "table"; head: string[]; rows: string[][] }
   | { type: "quote"; text: string; source?: string }
+  | {
+      type: "journey";
+      about: { term: string; detail: string }[];
+      /** Lane names: what people do, where it breaks, what the design answered. */
+      lanes: [string, string, string];
+      stages: {
+        title: string;
+        flow: "clear" | "stuck" | "repeat" | "wait" | "leave";
+        does: string;
+        /** `observed` means it was seen in the sessions. */
+        breaks?: { title: string; detail: string; observed: boolean };
+        response: string;
+      }[];
+      key: { observed: string; reported: string };
+    }
   | { type: "figure"; picture: Picture; caption?: string; plain?: boolean }
   | { type: "stats"; items: { value: string; label: string }[] }
   | { type: "bars"; question: string; items: { label: string; value: number }[]; note?: string }

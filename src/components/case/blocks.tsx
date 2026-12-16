@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Block } from "@/content/types";
+import { Journey } from "./journey";
 import { Prototype, Video } from "./media";
 import { RichText } from "./rich-text";
 import { Wipe } from "./wipe";
@@ -256,6 +257,9 @@ function Render({ block, tint }: { block: Block; tint: string }) {
           ))}
         </div>
       );
+
+    case "journey":
+      return <Journey block={block} tint={tint} />;
 
     case "prototype":
       return <Prototype {...block} tint={tint} />;
