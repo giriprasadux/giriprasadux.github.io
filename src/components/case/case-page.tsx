@@ -24,6 +24,22 @@ export function caseMetadata(slug: string, length: Length): Metadata {
   };
 }
 
+/** The box at the end of each version, pointing to the other one. */
+const other: Record<Length, { to: Length; title: string; text: string; button: string }> = {
+  quick: {
+    to: "full",
+    title: "Want the whole story?",
+    text: "The full case study adds how I ran the research, the architects’ requirements, every design round, a fourth trust decision and the critique fixes.",
+    button: "Go to the full case study",
+  },
+  full: {
+    to: "quick",
+    title: "Need the short version?",
+    text: "The quick read tells the same story through one field and three design decisions, for when you have a few minutes.",
+    button: "Go to the quick read",
+  },
+};
+
 /** For each section of one version, the section to land on in the other. */
 function sectionMap(full: Section[], quick: Section[], length: Length) {
   if (length === "quick") return Object.fromEntries(quick.flatMap((q) => (q.matches ? [[q.id, q.matches]] : [])));
@@ -60,6 +76,9 @@ export function CasePage({ slug, length }: { slug: string; length: Length }) {
   const next = projects[(at + 1) % projects.length];
   // Long details get their own full-width rows, so they don’t leave a gap beside the introduction.
   const longMeta = study.meta.length > 4;
+  // The other version, laid out invisibly in the same place, so the header is the same height in both
+  // and the switch stays put under the reader's pointer.
+  const twin = lengths ? (length === "quick" ? full : quick) : undefined;
   const contents = study.sections.map(({ id, title, label }) => ({ id, title: label ?? title }));
 
   return (
@@ -86,7 +105,19 @@ export function CasePage({ slug, length }: { slug: string; length: Length }) {
 
                 <div className={`pb-12 pt-8 md:pb-16 md:pt-10 ${longMeta ? "grid gap-10" : "grid-editorial"}`}>
                   <div>
-                    <p className="text-[clamp(1.1875rem,1.7vw,1.4375rem)] leading-relaxed">{study.lead}</p>
+                    <div className="grid">
+                      <p className="text-[clamp(1.1875rem,1.7vw,1.4375rem)] leading-relaxed [grid-area:1/1]">
+                        {study.lead}
+                      </p>
+                      {twin && (
+                        <p
+                          aria-hidden
+                          className="invisible text-[clamp(1.1875rem,1.7vw,1.4375rem)] leading-relaxed [grid-area:1/1]"
+                        >
+                          {twin.lead}
+                        </p>
+                      )}
+                    </div>
                     <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-4">
                       {study.links?.map((l) => (
                         <div key={l.href}>
@@ -104,20 +135,39 @@ export function CasePage({ slug, length }: { slug: string; length: Length }) {
                       {lengths && <LengthSwitch current={length} {...lengths} />}
                     </div>
                   </div>
-                  <dl
-                    className={
-                      longMeta
-                        ? "grid gap-x-10 border-t border-line sm:grid-cols-2 lg:grid-cols-3"
-                        : "border-t border-line"
-                    }
-                  >
-                    {study.meta.map((m) => (
-                      <div key={m.term} className="border-b border-line py-3">
-                        <dt className="label">{m.term}</dt>
-                        <dd className="mt-0.5">{m.detail}</dd>
-                      </div>
-                    ))}
-                  </dl>
+                  <div className="grid">
+                    <dl
+                      className={
+                        longMeta
+                          ? `grid [grid-area:1/1] gap-x-10 border-t border-line sm:grid-cols-2 lg:grid-cols-3`
+                          : `border-t border-line [grid-area:1/1]`
+                      }
+                    >
+                      {study.meta.map((m) => (
+                        <div key={m.term} className="border-b border-line py-3">
+                          <dt className="label">{m.term}</dt>
+                          <dd className="mt-0.5">{m.detail}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    {twin && (
+                      <dl
+                        aria-hidden
+                        className={
+                          longMeta
+                            ? `invisible grid [grid-area:1/1] gap-x-10 border-t border-line sm:grid-cols-2 lg:grid-cols-3`
+                            : `invisible border-t border-line [grid-area:1/1]`
+                        }
+                      >
+                        {twin.meta.map((m) => (
+                          <div key={m.term} className="border-b border-line py-3">
+                            <dt className="label">{m.term}</dt>
+                            <dd className="mt-0.5">{m.detail}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    )}
+                  </div>
                 </div>
               </div>
 
@@ -159,36 +209,27 @@ export function CasePage({ slug, length }: { slug: string; length: Length }) {
                 {study.sections.map((s) => (
                   <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`}>
                     <div data-reveal="">
-                      {s.label && <p className="tag mb-3 text-accent-strong">{s.label}</p>}
-                      <h2
-                        id={`${s.id}-title`}
-                        className={
-                          s.label ? "max-w-[21em] text-[clamp(2rem,3.4vw,2.875rem)] leading-[1.1]" : "section-title"
-                        }
-                      >
+                      <h2 id={`${s.id}-title`} className="section-title">
                         {s.title}
                       </h2>
                       {s.lede && <p className="mt-3 text-xl text-muted">{s.lede}</p>}
                     </div>
-                    <div className={`mt-7 grid grid-cols-[minmax(0,1fr)] gap-8 ${s.label ? "story" : ""}`}>
+                    <div className="mt-7 grid grid-cols-[minmax(0,1fr)] gap-8">
                       <Blocks blocks={s.blocks} tint={project.tint} />
                     </div>
                   </section>
                 ))}
-                {lengths && length === "quick" && (
-                  <aside aria-labelledby="whole-story" className="rounded-sm border-[1.5px] border-ink p-6 sm:p-9">
-                    <h2 id="whole-story" className="text-[clamp(1.75rem,3vw,2.375rem)] leading-[1.1]">
-                      Want the whole story?
+                {lengths && (
+                  <aside aria-labelledby="other-length" className="rounded-sm border-[1.5px] border-ink p-6 sm:p-9">
+                    <h2 id="other-length" className="section-title">
+                      {other[length].title}
                     </h2>
-                    <p className="mt-4 text-lg">
-                      The full case study adds how I ran the research, the architects’ requirements, every design round,
-                      a fourth trust decision and the critique fixes.
-                    </p>
+                    <p className="mt-4 text-lg">{other[length].text}</p>
                     <Link
-                      href={lengths.versions.full.href}
+                      href={lengths.versions[other[length].to].href}
                       className="btn mt-7 inline-block rounded-full bg-ink px-7 py-3 text-[1.1875rem] font-bold text-white"
                     >
-                      Read the full case study · {lengths.versions.full.minutes} min
+                      {other[length].button} · {lengths.versions[other[length].to].minutes} min
                     </Link>
                   </aside>
                 )}

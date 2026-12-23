@@ -23,7 +23,7 @@ function Render({ block, tint }: { block: Block; tint: string }) {
   switch (block.type) {
     case "text":
       return (
-        <div className="story-text grid gap-4">
+        <div className="grid gap-4">
           {block.paragraphs.map((p) => (
             <p key={p}>
               <RichText>{p}</RichText>

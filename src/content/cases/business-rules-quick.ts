@@ -10,11 +10,17 @@ import type { CaseStudy } from "../types";
 /** The quick read: one field, told as a story. The full study stays the default. */
 export const businessRulesQuick: CaseStudy = {
   lead: "AI can tell you what old code does. But how do you know it’s right? I follow one field from start to finish to show what it takes to trust the answer.",
+  // Same six facts as the full version, in plainer words, so the header keeps its layout.
   meta: [
     { term: "Role", detail: "Solo Product Designer" },
-    { term: "Worked with", detail: "Four miners and senior architects" },
-    { term: "Stage", detail: "Designed and prototyped. Not built, not tested with users" },
-    { term: "Data", detail: "Made-up sample data. I couldn’t use client data" },
+    { term: "Context", detail: "A work project on replacing old COBOL systems, then my own follow-up exploration" },
+    { term: "Users", detail: "Miners: the people who dig through COBOL programs and write down the business rules" },
+    { term: "Worked with", detail: "Four miners in research, and senior architects who set the requirements" },
+    {
+      term: "Outcome",
+      detail: "Designed, but never built or tested with users. Made-up sample data, because I couldn’t use client data",
+    },
+    { term: "Phase 2 tools", detail: "Figma, Claude Code and other AI tools" },
   ],
   links: [{ label: "Try the prototype", href: "#prototype" }],
   hero: {

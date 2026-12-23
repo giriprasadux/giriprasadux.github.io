@@ -390,12 +390,6 @@
   outline-offset: 4px;
 }
 
-/* Story sections: the main line is set larger than the folded detail. */
-.story > [data-reveal] > .story-text {
-  font-size: clamp(1.1875rem, 1.6vw, 1.3125rem);
-  line-height: 1.55;
-}
-
 .more summary {
   list-style: none;
 }
