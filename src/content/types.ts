@@ -23,9 +23,21 @@ export type Block =
   | { type: "points"; items: { term: string; detail: string }[] }
   | { type: "table"; head: string[]; rows: string[][] }
   | { type: "quote"; text: string; source?: string }
+  | { type: "turn"; text: string }
+  | {
+      type: "proof";
+      claim: string;
+      parts: { part: string; says: string; lines: string; found: boolean }[];
+      note: string;
+    }
+  | { type: "states"; items: { label: string; detail: string; tone: "gap" | "known" | "traced" }[] }
+  | { type: "voices"; items: { source: string; says: string; role: string; code?: boolean }[] }
+  /** Folded away until asked for. */
+  | { type: "more"; label: string; blocks: Block[] }
   | {
       type: "journey";
-      about: { term: string; detail: string }[];
+      /** Who, how and when, shown above the map. */
+      about?: { term: string; detail: string }[];
       /** Lane names: what people do, where it breaks, what the design answered. */
       lanes: [string, string, string];
       stages: {
@@ -61,7 +73,11 @@ export type Block =
       flows: { label: string; href: string }[];
     };
 
-export type Section = { id: string; title: string; lede?: string; blocks: Block[] };
+/**
+ * `label` is the short name used in the contents list and above the title.
+ * `matches` is the id of the same part of the story in the full version, so readers can switch between them.
+ */
+export type Section = { id: string; title: string; label?: string; matches?: string; lede?: string; blocks: Block[] };
 
 export type CaseStudy = {
   lead: string;

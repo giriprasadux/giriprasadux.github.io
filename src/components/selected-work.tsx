@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { projects, type IndexedProject } from "@/content/projects";
+import { cases, projects, quickCases, type IndexedProject } from "@/content/projects";
+import { readMinutes } from "@/content/read-time";
 
 function CardTop({ project }: { project: IndexedProject }) {
   return (
@@ -67,6 +68,23 @@ function ViewCue() {
   );
 }
 
+/** For skimmers: the short version and both reading times. Sits above the card's own link. */
+function QuickLink({ project }: { project: IndexedProject }) {
+  const quick = quickCases[project.slug];
+  if (!quick) return null;
+  return (
+    <span className="relative z-[2] inline-flex flex-wrap items-baseline gap-x-2 text-[0.9375rem]">
+      <span className="text-muted">{readMinutes(cases[project.slug])} min read, or</span>
+      <Link
+        href={`/work/${project.slug}/quick/`}
+        className="font-bold text-accent-strong underline decoration-1 underline-offset-4 hover:decoration-2"
+      >
+        the {readMinutes(quick, false)}-min quick read
+      </Link>
+    </span>
+  );
+}
+
 /** Same order as the other cards, at full width: image, title, summary, link. */
 function LeadCard({ project }: { project: IndexedProject }) {
   const { image } = project;
@@ -128,9 +146,10 @@ function LeadCard({ project }: { project: IndexedProject }) {
               ))}
             </dl>
           )}
-          <p className="self-end">
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-3 self-end">
             <ViewCue />
-          </p>
+            <QuickLink project={project} />
+          </div>
         </div>
       </div>
     </article>

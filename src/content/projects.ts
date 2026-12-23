@@ -1,4 +1,5 @@
 import { businessRules, businessRulesProject } from "./cases/business-rules";
+import { businessRulesQuick } from "./cases/business-rules-quick";
 import { equo } from "./cases/equo";
 import { feastful } from "./cases/feastful";
 import { trustCenter } from "./cases/trust-center";
@@ -76,6 +77,11 @@ export const cases: Record<string, CaseStudy> = {
   "boosting-trust-center-shares": trustCenter,
   feastful,
   "visual-design": visualDesign,
+};
+
+/** Short versions for readers who skim. The full study stays the default. */
+export const quickCases: Record<string, CaseStudy> = {
+  "business-rules-documentation": businessRulesQuick,
 };
 
 export const projects = all.map((p, i) => ({

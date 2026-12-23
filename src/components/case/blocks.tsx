@@ -3,6 +3,7 @@ import type { Block } from "@/content/types";
 import { Journey } from "./journey";
 import { Prototype, Video } from "./media";
 import { RichText } from "./rich-text";
+import { Proof, States, Turn, Voices } from "./story";
 import { Wipe } from "./wipe";
 import { Zoom } from "./zoom";
 
@@ -22,7 +23,7 @@ function Render({ block, tint }: { block: Block; tint: string }) {
   switch (block.type) {
     case "text":
       return (
-        <div className="grid gap-4">
+        <div className="story-text grid gap-4">
           {block.paragraphs.map((p) => (
             <p key={p}>
               <RichText>{p}</RichText>
@@ -256,6 +257,35 @@ function Render({ block, tint }: { block: Block; tint: string }) {
             <Video key={v.id} {...v} />
           ))}
         </div>
+      );
+
+    case "turn":
+      return <Turn block={block} />;
+
+    case "proof":
+      return <Proof block={block} tint={tint} />;
+
+    case "states":
+      return <States block={block} tint={tint} />;
+
+    case "voices":
+      return <Voices block={block} />;
+
+    case "more":
+      return (
+        <details className="more border-y border-line">
+          <summary className="flex min-h-13 cursor-pointer items-center justify-between gap-6 py-2 text-ink">
+            <span>
+              <span className="font-bold">More:</span> {block.label}
+            </span>
+            <span aria-hidden className="more-mark" />
+          </summary>
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-8 pb-10 pt-4">
+            {block.blocks.map((b, i) => (
+              <Render key={i} block={b} tint={tint} />
+            ))}
+          </div>
+        </details>
       );
 
     case "journey":

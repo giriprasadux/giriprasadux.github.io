@@ -43,14 +43,16 @@ export function Journey({ block, tint }: { block: JourneyBlock; tint: string }) 
 
   return (
     <figure className="journey">
-      <dl className="grid gap-x-8 gap-y-4 border-y border-line py-5 sm:grid-cols-3">
-        {block.about.map((a) => (
-          <div key={a.term}>
-            <dt className="label">{a.term}</dt>
-            <dd className="mt-0.5">{a.detail}</dd>
-          </div>
-        ))}
-      </dl>
+      {block.about && (
+        <dl className="grid gap-x-8 gap-y-4 border-y border-line py-5 sm:grid-cols-3">
+          {block.about.map((a) => (
+            <div key={a.term}>
+              <dt className="label">{a.term}</dt>
+              <dd className="mt-0.5">{a.detail}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
 
       <ol className="journey-map">
         {block.stages.map((s, i) => (
