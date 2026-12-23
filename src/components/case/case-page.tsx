@@ -100,6 +100,14 @@ export function CasePage({ slug, length }: { slug: string; length: Length }) {
                 </Link>
                 <p className="tag mt-8 text-accent-strong md:mt-12">
                   {project.index} <span aria-hidden>{"//"}</span> {project.context}
+                  {/* With a quick read, the switch shows both times instead. */}
+                  {!lengths && !project.noReadTime && (
+                    <span className="text-muted">
+                      <span aria-hidden>{" · "}</span>
+                      <span className="sr-only">, </span>
+                      {readMinutes(full)} min read
+                    </span>
+                  )}
                 </p>
                 <h1 className="mt-5 max-w-[15em] text-[clamp(2.5rem,5.4vw,4.75rem)] leading-[1.06]">{project.title}</h1>
 

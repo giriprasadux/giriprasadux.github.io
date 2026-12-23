@@ -68,10 +68,12 @@ function ViewCue() {
   );
 }
 
-/** For skimmers: the short version and both reading times. Sits above the card's own link. */
-function QuickLink({ project }: { project: IndexedProject }) {
+/** For skimmers: the reading time, and the quick read where there is one. Sits above the card's own link. */
+function ReadTime({ project }: { project: IndexedProject }) {
   const quick = quickCases[project.slug];
-  if (!quick) return null;
+  const study = cases[project.slug];
+  if (project.noReadTime || !study) return null;
+  if (!quick) return <span className="text-[0.9375rem] text-muted">{readMinutes(study)} min read</span>;
   return (
     <span className="relative z-[2] inline-flex flex-wrap items-baseline gap-x-2 text-[0.9375rem]">
       <span className="text-muted">{readMinutes(cases[project.slug])} min read, or</span>
@@ -148,7 +150,7 @@ function LeadCard({ project }: { project: IndexedProject }) {
           )}
           <div className="flex flex-wrap items-center gap-x-7 gap-y-3 self-end">
             <ViewCue />
-            <QuickLink project={project} />
+            <ReadTime project={project} />
           </div>
         </div>
       </div>
@@ -180,9 +182,10 @@ function ProjectCard({ project }: { project: IndexedProject }) {
         <div className="mt-4">
           <Outcome project={project} />
         </div>
-        <p className="mt-auto pt-6">
+        <div className="mt-auto flex flex-wrap items-center gap-x-7 gap-y-3 pt-6">
           <ViewCue />
-        </p>
+          <ReadTime project={project} />
+        </div>
       </div>
     </article>
   );

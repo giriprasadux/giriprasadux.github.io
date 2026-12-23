@@ -11,6 +11,8 @@ export type Project = {
   /** `bleed` runs a UI screenshot off the bottom of the frame so it can be shown larger. */
   image: { src: string | StaticImageData; width: number; height: number; alt: string; bleed?: boolean };
   tint: string;
+  /** Leave out the reading time, for collections that are looked at rather than read. */
+  noReadTime?: true;
 };
 
 export type Picture = { src: StaticImageData; alt: string };

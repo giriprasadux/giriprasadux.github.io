@@ -68,6 +68,7 @@ const all: Project[] = [
       alt: "An SEO platform landing page in desktop and mobile layouts on a yellow background.",
     },
     tint: "bg-tint-peach",
+    noReadTime: true,
   },
 ];
 
